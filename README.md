@@ -1,5 +1,12 @@
 # OmniGrid Svelte Admin Dashboard
 
+[![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)](https://svelte.dev)
+[![SvelteKit](https://img.shields.io/badge/SvelteKit-Latest-FF3E00?logo=svelte&logoColor=white)](https://kit.svelte.dev)
+[![Powered by OmniGrid](https://img.shields.io/badge/Powered%20by-OmniGrid-10b981)](https://omnigrid.cc)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+
+
 A SvelteKit admin application starter featuring the `@omnigrid/svelte` adapter and MIT-licensed OmniGrid plugins.
 
 - [Template repository](https://github.com/KRZK-Apps/omnigrid-template-svelte-admin-dashboard)
@@ -7,6 +14,35 @@ A SvelteKit admin application starter featuring the `@omnigrid/svelte` adapter a
 - [OmniGrid website](https://omnigrid.cc)
 
 ![OmniGrid admin dashboard template UI](docs/images/omnigrid-admin-dashboard.png)
+
+---
+
+## ✨ Key Highlights
+
+- **Lightning Fast at 100,000 Rows:** Built-in 2D DOM virtualization renders only the cells visible in the viewport. Consistent 60 FPS scrolling with negligible memory footprint.
+- **Svelte 5 Runes Architecture:** Built with modern Svelte 5 reactivity (`$state`, clean props), avoiding the boilerplate of legacy state managers.
+- **Full Plugin Suite (100% Free MIT):** Out-of-the-box support for Sorting, Column Filtering, Global Quick Filter, Resizing, Reordering, and Row Selection.
+- **Rich Custom Cell Renderers:** Pre-configured components for user avatars, colored status/role badges, date formatters, and interactive actions.
+- **Enterprise Capabilities Without Enterprise Fees:** Zero commercial license fees for core capabilities. A direct, lightweight (~33 kB gzip total) alternative to AG Grid Enterprise.
+- **Polished UI & Themes:** Dark/Light theme switching, sticky sidebar navigation, responsive layout, and one-click CSV export for selected rows.
+
+---
+
+## 🧩 Grid Capabilities Demonstrated
+
+| Feature | Plugin / Implementation | Description |
+|---|---|---|
+| **High Load Demo** | Built-in 2D Virtualization | Handles 100,000 generated user records without pagination lags |
+| **Multi-Column Sorting** | `SortingPlugin` | Fast tri-state column sorting with visual direction indicators |
+| **Quick Filter** | `QuickFilterPlugin` | Instant global search across all columns simultaneously |
+| **Per-Column Filters** | `ColumnFilterPlugin` | Granular filtering by role, status, or custom value match |
+| **Column Resizing** | `ResizePlugin` | Smooth interactive column boundary resizing |
+| **Column Reordering** | `ColumnReorderPlugin` | Drag-and-drop column positioning |
+| **Row Selection** | `SelectionPlugin` | Checkbox multi-select with batch operations toolbar |
+| **CSV Export** | `exportUsersCsv.ts` | Clean client-side export for selected or all filtered records |
+
+---
+
 
 ## Getting started
 
