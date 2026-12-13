@@ -2,8 +2,6 @@
 
 A SvelteKit admin application starter featuring the `@omnigrid/svelte` adapter and MIT-licensed OmniGrid plugins.
 
-For local testing in the OmniGrid workspace, `package.json` links the adapter to `../../omnigrid/adapters/svelte`. Before using this template outside the workspace, switch that dependency back to the published package version and regenerate `package-lock.json`.
-
 - [Template repository](https://github.com/KRZK-Apps/omnigrid-template-svelte-admin-dashboard)
 - [OmniGrid repository](https://github.com/KRZK-Apps/omnigrid)
 - [OmniGrid website](https://omnigrid.cc)
