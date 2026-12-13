@@ -8,6 +8,8 @@ For local testing in the OmniGrid workspace, `package.json` links the adapter to
 - [OmniGrid repository](https://github.com/KRZK-Apps/omnigrid)
 - [OmniGrid website](https://omnigrid.cc)
 
+![OmniGrid admin dashboard template UI](docs/images/omnigrid-admin-dashboard.png)
+
 ## Getting started
 
 ```bash
