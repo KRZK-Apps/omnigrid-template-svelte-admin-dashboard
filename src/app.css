@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --breakpoint-tablet: 50rem;
+    --breakpoint-mobile: 35rem;
+    --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+    background: #f8fafc;
+}
+
+html.dark {
+    background: #0f172a;
+}
+
+body {
+    background: transparent;
+}
+
+:root {
+    --omnigrid-scale: 1;
+    --omnigrid-border-radius: 8px;
+    --omnigrid-grid-background: #ffffff;
+    --omnigrid-grid-border: #b9c9dc;
+    --omnigrid-cell-background: transparent;
+    --omnigrid-cell-border: #d6e0ec;
+    --omnigrid-cell-color: #1f2f46;
+    --omnigrid-cell-hover-background: #e3eefb;
+    --omnigrid-cell-selected-background: #caddf5;
+    --omnigrid-cell-unselectable-background: #eff3f8;
+    --omnigrid-cell-unselectable-color: #718096;
+    --omnigrid-accent: #1d4ed8;
+    --omnigrid-header-background: #1e40af;
+    --omnigrid-header-border: #1e3a8a;
+    --omnigrid-header-color: #ffffff;
+    --omnigrid-header-control-color: #ffffff;
+    --omnigrid-slot-background: #f1f5fa;
+    --omnigrid-button-background: #ffffff;
+    --omnigrid-button-border: #afc0d5;
+    --omnigrid-button-color: #244166;
+    --omnigrid-overlay-spinner-color: #1d4ed8;
+    --omnigrid-overlay-icon-color: #52657e;
+    --omnigrid-overlay-color: #425570;
+    --grid-scrollbar-track: #f1f5f9;
+    --grid-scrollbar-thumb: #94a3b8;
+    --grid-scrollbar-thumb-hover: #64748b;
+}
+
+html.dark {
+    --omnigrid-grid-background: #121c2c;
+    --omnigrid-grid-border: #34455d;
+    --omnigrid-cell-background: transparent;
+    --omnigrid-cell-border: #34455d;
+    --omnigrid-cell-color: #e5edf7;
+    --omnigrid-cell-hover-background: #24364e;
+    --omnigrid-cell-selected-background: #254d78;
+    --omnigrid-cell-unselectable-background: #1d2939;
+    --omnigrid-cell-unselectable-color: #9bacc3;
+    --omnigrid-accent: #60a5fa;
+    --omnigrid-header-background: #1b2e49;
+    --omnigrid-header-border: #34455d;
+    --omnigrid-header-color: #eef4fb;
+    --omnigrid-header-control-color: #dbeafe;
+    --omnigrid-slot-background: #0e1726;
+    --omnigrid-button-background: #1d2b40;
+    --omnigrid-button-border: #3b4d65;
+    --omnigrid-button-color: #e5edf7;
+    --omnigrid-overlay-spinner-color: #60a5fa;
+    --omnigrid-overlay-icon-color: #a9bad0;
+    --omnigrid-overlay-color: #c4d2e3;
+    --grid-scrollbar-track: #0f172a;
+    --grid-scrollbar-thumb: #475569;
+    --grid-scrollbar-thumb-hover: #64748b;
+}
+
+.grid-scrollbars,
+.grid-scrollbars * {
+    scrollbar-color: var(--grid-scrollbar-thumb) var(--grid-scrollbar-track);
+    scrollbar-width: thin;
+}
+
+.grid-scrollbars::-webkit-scrollbar,
+.grid-scrollbars *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.grid-scrollbars::-webkit-scrollbar-track,
+.grid-scrollbars *::-webkit-scrollbar-track {
+    background: var(--grid-scrollbar-track);
+}
+
+.grid-scrollbars::-webkit-scrollbar-thumb,
+.grid-scrollbars *::-webkit-scrollbar-thumb {
+    background-color: var(--grid-scrollbar-thumb);
+    border: 2px solid var(--grid-scrollbar-track);
+    border-radius: 999px;
+}
+
+.grid-scrollbars::-webkit-scrollbar-thumb:hover,
+.grid-scrollbars *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--grid-scrollbar-thumb-hover);
+}
+
+.grid-scrollbars::-webkit-scrollbar-button,
+.grid-scrollbars *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.grid-scrollbars::-webkit-scrollbar-corner,
+.grid-scrollbars *::-webkit-scrollbar-corner {
+    background: var(--grid-scrollbar-track);
+}
