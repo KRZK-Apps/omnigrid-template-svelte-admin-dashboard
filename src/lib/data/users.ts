@@ -114,6 +114,7 @@ export async function generateUsers(count: number): Promise<UserRow[]> {
     const now: Date = new Date("2026-01-01T00:00:00.000Z");
     const twoYearsAgo: Date = new Date(Date.UTC(now.getUTCFullYear() - 2, 0, 1));
     const oneYearAgo: Date = new Date(Date.UTC(now.getUTCFullYear() - 1, 0, 1));
+    const recentStart: Date = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
     const random: () => number = createSeededRandom(42);
 
     for (let id: number = 1; id <= count; id += 1) {
@@ -121,7 +122,6 @@ export async function generateUsers(count: number): Promise<UserRow[]> {
         const lastName: string = randomElement(LAST_NAMES, random);
         const status: UserStatus = randomElement(STATUSES, random);
         const hireDate: string = randomDate(twoYearsAgo, oneYearAgo, random);
-        const recentStart: Date = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
         users.push({
             id,

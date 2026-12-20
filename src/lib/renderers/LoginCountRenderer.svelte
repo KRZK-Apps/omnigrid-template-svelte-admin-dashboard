@@ -8,7 +8,7 @@
 
     let { params }: LoginCountRendererProps = $props();
 
-    const count: number = $derived(params.value as number);
+    const count: number = $derived(params.data.loginCount);
 </script>
 
 {#if count === 0}

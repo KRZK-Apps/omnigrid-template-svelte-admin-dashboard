@@ -3,14 +3,7 @@ import type { CellRenderParams, SvelteCellTooltipParams, SvelteCellTooltipRender
 import type { UserRow } from "../data/users";
 
 export interface UserColumnSnippets {
-    avatarCell: Snippet<[CellRenderParams<UserRow>]>;
-    roleBadgeCell: Snippet<[CellRenderParams<UserRow>]>;
-    departmentCell: Snippet<[CellRenderParams<UserRow>]>;
-    dateCell: Snippet<[CellRenderParams<UserRow>]>;
-    loginCountCell: Snippet<[CellRenderParams<UserRow>]>;
-    twoFactorCell: Snippet<[CellRenderParams<UserRow>]>;
-    storageCell: Snippet<[CellRenderParams<UserRow>]>;
-    statusBadgeCell: Snippet<[CellRenderParams<UserRow>]>;
+    userCell: Snippet<[CellRenderParams<UserRow>]>;
     rowActionsCell: Snippet<[CellRenderParams<UserRow>]>;
     userTooltip: Snippet<[SvelteCellTooltipParams]>;
 }
@@ -24,7 +17,7 @@ export function createUserColumns(snippets: UserColumnSnippets): SvelteColumnDef
             width: 280,
             minWidth: 220,
             pinned: "left",
-            cellRenderer: (_params: CellRenderParams<UserRow>) => snippets.avatarCell,
+            cellRenderer: () => snippets.userCell,
             cellTooltipRenderer: (_text: string, _context: SvelteCellTooltipRenderContext) => snippets.userTooltip,
         },
         {
@@ -34,7 +27,7 @@ export function createUserColumns(snippets: UserColumnSnippets): SvelteColumnDef
             width: 120,
             minWidth: 100,
             filterType: "set",
-            cellRenderer: (_params: CellRenderParams<UserRow>) => snippets.roleBadgeCell,
+            cellRenderer: () => snippets.userCell,
         },
         {
             id: "department",
@@ -43,7 +36,7 @@ export function createUserColumns(snippets: UserColumnSnippets): SvelteColumnDef
             width: 140,
             minWidth: 120,
             filterType: "set",
-            cellRenderer: (_params: CellRenderParams<UserRow>) => snippets.departmentCell,
+            cellRenderer: () => snippets.userCell,
         },
         {
             id: "hireDate",
@@ -52,7 +45,7 @@ export function createUserColumns(snippets: UserColumnSnippets): SvelteColumnDef
             width: 130,
             minWidth: 100,
             align: "center",
-            cellRenderer: (_params: CellRenderParams<UserRow>) => snippets.dateCell,
+            cellRenderer: () => snippets.userCell,
         },
         {
             id: "lastLogin",
@@ -61,7 +54,7 @@ export function createUserColumns(snippets: UserColumnSnippets): SvelteColumnDef
             width: 130,
             minWidth: 100,
             align: "center",
-            cellRenderer: (_params: CellRenderParams<UserRow>) => snippets.dateCell,
+            cellRenderer: () => snippets.userCell,
         },
         {
             id: "loginCount",
@@ -70,7 +63,7 @@ export function createUserColumns(snippets: UserColumnSnippets): SvelteColumnDef
             width: 100,
             minWidth: 70,
             align: "center",
-            cellRenderer: (_params: CellRenderParams<UserRow>) => snippets.loginCountCell,
+            cellRenderer: () => snippets.userCell,
         },
         {
             id: "twoFactor",
@@ -86,7 +79,7 @@ export function createUserColumns(snippets: UserColumnSnippets): SvelteColumnDef
                 { label: "Enabled", value: 1 },
                 { label: "Disabled", value: 0 },
             ],
-            cellRenderer: (_params: CellRenderParams<UserRow>) => snippets.twoFactorCell,
+            cellRenderer: () => snippets.userCell,
         },
         {
             id: "storage",
@@ -95,7 +88,7 @@ export function createUserColumns(snippets: UserColumnSnippets): SvelteColumnDef
             width: 180,
             minWidth: 150,
             filterable: false,
-            cellRenderer: (_params: CellRenderParams<UserRow>) => snippets.storageCell,
+            cellRenderer: () => snippets.userCell,
         },
         {
             id: "notes",
@@ -112,7 +105,7 @@ export function createUserColumns(snippets: UserColumnSnippets): SvelteColumnDef
             minWidth: 90,
             pinned: "right",
             filterType: "set",
-            cellRenderer: (_params: CellRenderParams<UserRow>) => snippets.statusBadgeCell,
+            cellRenderer: () => snippets.userCell,
         },
         {
             id: "actions",

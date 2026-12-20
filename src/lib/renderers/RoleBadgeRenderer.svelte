@@ -14,12 +14,10 @@
         Viewer: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400",
     };
 
-    const FALLBACK_STYLE: string = STYLES.Viewer;
-
     let { params }: RoleBadgeRendererProps = $props();
 
-    const role: UserRole = $derived(params.value as UserRole);
-    const style: string = $derived(STYLES[role] ?? FALLBACK_STYLE);
+    const role: UserRole = $derived(params.data.role);
+    const style: string = $derived(STYLES[role]);
 </script>
 
 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {style}">{role}</span>

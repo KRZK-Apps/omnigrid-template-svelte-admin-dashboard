@@ -8,7 +8,7 @@
 
     let { params }: TwoFactorRendererProps = $props();
 
-    const enabled: boolean = $derived(params.value as boolean);
+    const enabled: boolean = $derived(params.data.isTwoFactorEnabled);
 </script>
 
 <span class="inline-flex items-center gap-1.5">

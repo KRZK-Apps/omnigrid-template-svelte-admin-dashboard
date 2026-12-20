@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount, tick } from "svelte";
+    import type { Component } from "svelte";
     import { OmniGrid, type CellRenderParams, type SvelteCellTooltipParams, type SvelteGridOptions } from "@omnigrid/svelte";
     import { ColumnFilterPlugin } from "@omnigrid/column-filter-plugin";
     import { ColumnReorderPlugin } from "@omnigrid/column-reorder-plugin";
@@ -23,6 +24,7 @@
     import { calculateStats, generateUsers, type UserRow } from "../data/users";
 
     type UserRowAction = "view" | "edit";
+    type UserCellRenderer = Component<{ params: CellRenderParams<UserRow> }>;
 
     interface ActiveRowMenu {
         user: UserRow;
@@ -30,6 +32,23 @@
         left: number;
         top: number;
     }
+
+    interface ActiveUserDialog {
+        action: UserRowAction;
+        user: UserRow;
+    }
+
+    const userCellRenderers: Record<string, UserCellRenderer> = {
+        avatar: AvatarRenderer,
+        role: RoleBadgeRenderer,
+        department: DepartmentRenderer,
+        hireDate: DateRenderer,
+        lastLogin: DateRenderer,
+        loginCount: LoginCountRenderer,
+        twoFactor: TwoFactorRenderer,
+        storage: StorageBarRenderer,
+        status: StatusBadgeRenderer,
+    };
 
     const selectionPlugin: SelectionPlugin<UserRow> = new SelectionPlugin<UserRow>({
         mode: "multiple",
@@ -54,7 +73,7 @@
     let isLoading: boolean = $state(true);
     let loadError: string | null = $state(null);
     let activeMenu: ActiveRowMenu | null = $state(null);
-    let activeActionUser: UserRow | null = $state(null);
+    let activeDialog: ActiveUserDialog | null = $state(null);
     let options: SvelteGridOptions<UserRow> = $state({
         data: [],
         loading: true,
@@ -63,7 +82,6 @@
         animateRows: true,
         plugins,
     });
-    let activeAction: "view" | "edit" | null = $state(null);
     let dialogElement: HTMLDialogElement;
     let menuElement: HTMLDivElement | undefined = $state();
     let viewMenuItem: HTMLButtonElement | undefined = $state();
@@ -119,7 +137,7 @@
     });
 
     $effect(() => {
-        if (activeAction !== null && !dialogElement.open) {
+        if (activeDialog !== null && !dialogElement.open) {
             dialogElement.showModal();
         }
     });
@@ -129,8 +147,7 @@
     }
 
     function handleDialogClose(): void {
-        activeAction = null;
-        activeActionUser = null;
+        activeDialog = null;
     }
 
     function portal(node: HTMLElement): { destroy: () => void } {
@@ -177,10 +194,15 @@
 
     function handleRowAction(action: UserRowAction): void {
         if (!activeMenu) return;
-        activeActionUser = activeMenu.user;
-        activeAction = action;
+        activeDialog = { action, user: activeMenu.user };
         activeMenu.trigger.focus();
         activeMenu = null;
+    }
+
+    function getUserCellRenderer(columnId: string): UserCellRenderer {
+        const renderer: UserCellRenderer | undefined = userCellRenderers[columnId];
+        if (!renderer) throw new Error(`No cell renderer registered for "${columnId}".`);
+        return renderer;
     }
 </script>
 
@@ -219,14 +241,7 @@
                 ...options,
                 defaultColumnDef,
                 columns: createUserColumns({
-                    avatarCell,
-                    roleBadgeCell,
-                    departmentCell,
-                    dateCell,
-                    loginCountCell,
-                    twoFactorCell,
-                    storageCell,
-                    statusBadgeCell,
+                    userCell,
                     rowActionsCell: rowActions,
                     userTooltip,
                 }),
@@ -278,22 +293,22 @@
         style="width: min(32rem, calc(100vw - 2rem));"
         onclose={handleDialogClose}
     >
-        {#if activeAction && activeActionUser}
+        {#if activeDialog}
             <div class="space-y-5 p-6">
                 <div>
-                    <h2 class="text-xl font-semibold">{activeAction === "view" ? "Profile preview" : "Edit user"}</h2>
+                    <h2 class="text-xl font-semibold">{activeDialog.action === "view" ? "Profile preview" : "Edit user"}</h2>
                     <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                        {activeAction === "view" ? "This profile view is a demo placeholder." : "This edit form is a demo placeholder."}
+                        {activeDialog.action === "view" ? "This profile view is a demo placeholder." : "This edit form is a demo placeholder."}
                     </p>
                 </div>
                 <dl class="space-y-2 rounded-lg bg-slate-50 p-4 text-sm dark:bg-slate-900">
                     <div class="flex justify-between gap-4">
                         <dt class="text-slate-500 dark:text-slate-400">Name</dt>
-                        <dd class="text-right font-medium">{activeActionUser.firstName} {activeActionUser.lastName}</dd>
+                        <dd class="text-right font-medium">{activeDialog.user.firstName} {activeDialog.user.lastName}</dd>
                     </div>
                     <div class="flex justify-between gap-4">
                         <dt class="text-slate-500 dark:text-slate-400">Email</dt>
-                        <dd class="break-all text-right font-medium">{activeActionUser.email}</dd>
+                        <dd class="break-all text-right font-medium">{activeDialog.user.email}</dd>
                     </div>
                 </dl>
                 <div class="flex justify-end">
@@ -314,36 +329,9 @@
     {/if}
 </div>
 
-{#snippet avatarCell(params: CellRenderParams<UserRow>)}
-    <AvatarRenderer {params} />
-{/snippet}
-
-{#snippet roleBadgeCell(params: CellRenderParams<UserRow>)}
-    <RoleBadgeRenderer {params} />
-{/snippet}
-
-{#snippet departmentCell(params: CellRenderParams<UserRow>)}
-    <DepartmentRenderer {params} />
-{/snippet}
-
-{#snippet dateCell(params: CellRenderParams<UserRow>)}
-    <DateRenderer {params} />
-{/snippet}
-
-{#snippet loginCountCell(params: CellRenderParams<UserRow>)}
-    <LoginCountRenderer {params} />
-{/snippet}
-
-{#snippet twoFactorCell(params: CellRenderParams<UserRow>)}
-    <TwoFactorRenderer {params} />
-{/snippet}
-
-{#snippet storageCell(params: CellRenderParams<UserRow>)}
-    <StorageBarRenderer {params} />
-{/snippet}
-
-{#snippet statusBadgeCell(params: CellRenderParams<UserRow>)}
-    <StatusBadgeRenderer {params} />
+{#snippet userCell(params: CellRenderParams<UserRow>)}
+    {@const Renderer = getUserCellRenderer(params.column.id)}
+    <Renderer {params} />
 {/snippet}
 
 {#snippet userTooltip(params: SvelteCellTooltipParams)}

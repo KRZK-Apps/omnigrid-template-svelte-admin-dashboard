@@ -18,12 +18,10 @@
         Suspended: { badgeClass: "bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300", dotClass: "bg-rose-500" },
     };
 
-    const FALLBACK_STYLE: BadgeStyle = STYLES.Inactive;
-
     let { params }: StatusBadgeRendererProps = $props();
 
-    const status: UserStatus = $derived(params.value as UserStatus);
-    const style: BadgeStyle = $derived(STYLES[status] ?? FALLBACK_STYLE);
+    const status: UserStatus = $derived(params.data.status);
+    const style: BadgeStyle = $derived(STYLES[status]);
 </script>
 
 <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium {style.badgeClass}">

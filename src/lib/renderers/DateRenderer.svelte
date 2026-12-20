@@ -9,14 +9,11 @@
     let { params }: DateRendererProps = $props();
 
     function formatDate(value: unknown): string | null {
-        if (!value) return null;
-        try {
-            const date: Date = new Date(value as string | number | Date);
-            if (Number.isNaN(date.getTime())) return null;
-            return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-        } catch {
-            return null;
-        }
+        if (typeof value !== "string" && typeof value !== "number" && !(value instanceof Date)) return null;
+
+        const date: Date = value instanceof Date ? value : new Date(value);
+        if (Number.isNaN(date.getTime())) return null;
+        return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     }
 
     const formatted: string | null = $derived(formatDate(params.value));

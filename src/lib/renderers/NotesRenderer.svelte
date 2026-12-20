@@ -8,7 +8,7 @@
 
     let { params }: NotesRendererProps = $props();
 
-    const notes: string = $derived(params.value as string);
+    const notes: string = $derived(params.data.notes);
 </script>
 
 {#if notes}
